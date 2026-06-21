@@ -3,8 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    # NOTE: intentionally NOT making nixvim follow nixpkgs. Nixvim pins a tested
+    # nixpkgs for its plugin set and upstream recommends against overriding it.
+    # The consumer (nixos-config) aligns the *package set* by setting
+    # `inputs.nvim-config.inputs.nixpkgs.follows = "nixpkgs"` on this flake's
+    # own `nixpkgs` input instead. See ADR-0001 (nixos-config).
     nixvim.url = "github:nix-community/nixvim";
-    nixvim.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { self, nixpkgs, nixvim, ... }:
