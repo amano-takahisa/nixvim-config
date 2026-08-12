@@ -26,7 +26,7 @@
         };
 
         sources = [
-          { name = "copilot"; }
+          # { name = "copilot"; }
           { name = "git"; }
           { name = "nvim_lsp"; }
           { name = "luasnip"; }
