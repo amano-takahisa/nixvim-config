@@ -78,7 +78,7 @@
       {
         mode = "n";
         key = "<C-n>b";
-        action = ":Neotree toggle show buffers right<CR>";
+        action = ":Neotree toggle show buffers left<CR>";
         options = {
           silent = true;
           desc = "Neo-tree Buffers";
