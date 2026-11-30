@@ -63,6 +63,12 @@
         };
       };
 
+      devShells = forAllSystems ({ pkgs, ... }: {
+        default = pkgs.mkShell {
+          packages = [ pkgs.nixpkgs-fmt pkgs.actionlint ];
+        };
+      });
+
       formatter = forAllSystems ({ pkgs, ... }: pkgs.nixpkgs-fmt);
     };
 }

@@ -67,3 +67,18 @@ When iterating from `nixos-config` before changes are pushed here:
 ```sh
 nixos-rebuild ... --override-input nvim-config path:/path/to/nixvim-config
 ```
+
+## Automated input updates
+
+`.github/workflows/update-flake-inputs.yml` runs on the 1st and 15th at 03:00 UTC
+(12:00 JST). It runs `nix flake update`, builds
+`packages.x86_64-linux.default`, and pushes the updated `flake.lock` to `main`
+only when the build succeeds. If the update breaks the build, nothing is pushed
+and the failed run shows up in Actions.
+
+Trigger it manually with `gh workflow run update-flake-inputs`.
+
+`nixos-config` keeps its own lock, so it must run
+`nix flake update nvim-config` (then `./rebuild.sh <host> switch`) to pick up the
+new revision.
+

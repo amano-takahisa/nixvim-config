@@ -1,0 +1,36 @@
+name: update-flake-inputs
+
+on:
+  schedule:
+    # Roughly every two weeks: the 1st and 15th at 03:00 UTC (12:00 JST).
+    - cron: "0 3 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-flake-inputs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+
+      - name: Update inputs, verify the build, commit
+        run: |
+          nix flake update
+          if git diff --quiet -- flake.lock; then
+            echo "flake.lock is unchanged"
+            exit 0
+          fi
+          nix build .#packages.x86_64-linux.default --no-link
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.lock
+          git commit -m "update flake inputs"
+          git push
