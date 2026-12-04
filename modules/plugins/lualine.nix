@@ -1,3 +1,15 @@
+let
+  activeSelectionHighlight = {
+    __raw = ''
+      (function()
+        if vim.fn.hostname():match("^[^.]+") == "tw" then
+          return "lualine_a_normal"
+        end
+        return nil
+      end)()
+    '';
+  };
+in
 { ... }:
 
 {
@@ -7,6 +19,33 @@
       settings = {
         options = {
           always_divide_middle = false;
+          theme = {
+            __raw = ''
+              (function()
+                if vim.fn.hostname():match("^[^.]+") ~= "tw" then
+                  return "auto"
+                end
+
+                local theme = vim.deepcopy(require("lualine.themes.tokyonight-night"))
+                local green = "#9ece6a"
+                local bar = "#202e19"
+                local original_normal = theme.normal.a.bg
+
+                -- Keep Tokyo Night's mode distinction, swapping blue and green
+                -- so normal mode is green while insert mode remains distinct.
+                theme.normal.a.bg = green
+                theme.normal.b.fg = green
+                theme.insert.a.bg = original_normal
+                theme.insert.b.fg = original_normal
+
+                theme.normal.c.bg = bar
+                theme.inactive.a.bg = bar
+                theme.inactive.b.bg = bar
+                theme.inactive.c.bg = bar
+                return theme
+              end)()
+            '';
+          };
         };
         sections = {
           lualine_a = [ "mode" ];
@@ -26,12 +65,17 @@
         };
         tabline = {
           # show buffers and file path
-          lualine_a = [{ __unkeyed-1 = "buffers"; show_filename_only = false; path = 3; }];
+          lualine_a = [{
+            __unkeyed-1 = "buffers";
+            show_filename_only = false;
+            path = 3;
+            buffers_color.active = activeSelectionHighlight;
+          }];
           lualine_b = [ ];
           lualine_c = [ ];
           lualine_x = [ ];
           lualine_y = [ ];
-          lualine_z = [ "tabs" ];
+          lualine_z = [{ __unkeyed-1 = "tabs"; tabs_color.active = activeSelectionHighlight; }];
         };
       };
     };
