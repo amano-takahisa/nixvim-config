@@ -6,7 +6,7 @@ let
 in
 {
   config.warnings = lib.optional (!caseTransformExists)
-    "case-transform not found. Please run: ghq get git@github.com:amano-takahisa/zk_notebooks.git";
+    "case-transform not found. Please run: ghq get git@github.com:amano-takahisa/case-transform.nvim.git";
 
   config.extraPlugins = lib.mkIf caseTransformExists [
     (pkgs.vimUtils.buildVimPlugin {
