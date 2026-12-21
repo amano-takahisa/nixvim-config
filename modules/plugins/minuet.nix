@@ -38,10 +38,10 @@
       settings = {
         provider = "openai_fim_compatible";
         n_completions = 1;
-        context_window = 4096;
-        debounce = 400;
+        context_window = 8192;
+        debounce = 1200;
         throttle = 800;
-        request_timeout = 10;
+        request_timeout = 15;
         enable_predicates = [
           { __raw = "function() return vim.bo.buftype == '' and vim.bo.modifiable end"; }
         ];
@@ -49,7 +49,8 @@
         provider_options.openai_fim_compatible = {
           name = "Ollama";
           end_point = "http://127.0.0.1:11435/v1/completions";
-          model = "qwen2.5-coder:7b-base";
+          # model = "qwen2.5-coder:7b-base";
+          model = "qwen2.5-coder:14b-base";
           # Ollama's local API does not require authentication.
           api_key.__raw = "function() return 'ollama' end";
           stream = true;

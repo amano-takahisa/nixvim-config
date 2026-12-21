@@ -71,15 +71,16 @@ nixos-rebuild ... --override-input nvim-config path:/path/to/nixvim-config
 ## Local AI code completion on `tw`
 
 Minuet provides Copilot-style inline suggestions using the existing CUDA-enabled
-Ollama service on `tw` (`127.0.0.1:11435`). It uses Qwen2.5-Coder 7B Base for
+Ollama service on `tw` (`127.0.0.1:11435`). It uses Qwen2.5-Coder 14B Base for
 fill-in-the-middle completion. Download the model once on `tw`:
 
 ```sh
-OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5-coder:7b-base
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5-coder:14b-base
 ```
 
-Suggestions appear automatically while typing in insert mode. The following
-insert-mode mappings control them:
+Automatic suggestions are requested after a 1.2-second typing pause in insert
+mode, with up to 8192 characters of surrounding code. The following insert-mode
+mappings control them:
 
 | Key | Action |
 | --- | --- |
