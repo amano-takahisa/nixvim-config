@@ -68,6 +68,34 @@ When iterating from `nixos-config` before changes are pushed here:
 nixos-rebuild ... --override-input nvim-config path:/path/to/nixvim-config
 ```
 
+## Local AI code completion on `tw`
+
+Minuet provides Copilot-style inline suggestions using the existing CUDA-enabled
+Ollama service on `tw` (`127.0.0.1:11435`). It uses Qwen2.5-Coder 7B Base for
+fill-in-the-middle completion. Download the model once on `tw`:
+
+```sh
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5-coder:7b-base
+```
+
+Suggestions appear automatically while typing in insert mode. The following
+insert-mode mappings control them:
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Accept the entire suggestion |
+| `Right` | Accept one line |
+| `Alt-]` | Request a suggestion manually |
+| `Ctrl-]` or `Esc` | Dismiss the suggestion |
+
+Without a visible suggestion, these keys perform their usual insert-mode
+actions. Press `Esc` again after dismissing a suggestion to leave insert mode.
+
+Use `:Minuet virtualtext toggle` to toggle automatic suggestions in the current
+buffer. The existing nvim-cmp menu still works with its usual mappings.
+To check GPU utilization after requesting a completion, run
+`OLLAMA_HOST=127.0.0.1:11435 ollama ps`.
+
 ## Automated input updates
 
 `.github/workflows/update-flake-inputs.yml` runs on the 1st and 15th at 03:00 UTC
